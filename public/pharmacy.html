@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="vendor/gsap.min.js"></script>
     <script src="vendor/ScrollToPlugin.min.js"></script>
+    <script src="vendor/ScrollTrigger.min.js"></script>
     <script type="module" src="app.js"></script>
   </head>
   <body>
@@ -29,8 +30,8 @@
     <main id="main" class="compliance-main section-shell">
       <div class="page-intro">
         <p class="eyebrow"><span class="eyebrow-line"></span> Public pharmacy information · सार्वजनिक फार्मेसी जानकारी</p>
-        <h1 class="page-title">The people and<br><em>place behind your care.</em></h1>
-        <p class="page-lede">Licence, premises and registered pharmacist details in one easy-to-find place.</p>
+        <h1 class="page-title">Pharmacy licence and<br><em>pharmacist details.</em></h1>
+        <p class="page-lede">Licence holder, premises address, and registered pharmacist information.</p>
       </div>
       <div class="demo-notice" id="demo-notice" role="note" hidden>
         <span class="demo-notice-mark">DEMO</span>
@@ -68,8 +69,8 @@
       <section class="qr-panel" id="share">
         <div class="qr-copy">
           <p class="eyebrow"><span class="eyebrow-line"></span> Share at the counter · काउंटर पर साझा करें</p>
-          <h2>One scan.<br><em>Pharmacy details and stock.</em></h2>
-          <p>Display this website URL and its QR code at the shop counter so visitors can open the public pharmacy information on their phone.</p>
+          <h2>Pharmacy website<br><em>and counter QR code.</em></h2>
+          <p>Display the website and QR code at the counter. Visitors can open the pharmacy profile and stock list on their phone.</p>
           <div class="public-url"><span>PUBLIC WEBSITE URL</span><a id="public-site-url" href="./">Loading website URL…</a></div>
           <a class="button button-dark" id="download-qr" href="qr.svg" download="wellnest-pharmacy-qr.svg">Download counter QR <span aria-hidden="true">↓</span></a>
         </div>
@@ -79,7 +80,7 @@
     </main>
     <footer class="site-footer">
       <div class="footer-main">
-        <div class="footer-brand"><a class="brand brand-light" href="./" aria-label="Wellnest home"><span class="brand-mark" aria-hidden="true">w</span><span>wellnest<span class="brand-period">.</span></span></a><p>A public information demo for a neighbourhood pharmacy.</p></div>
+        <div class="footer-brand"><a class="brand brand-light" href="./" aria-label="Wellnest home"><span class="brand-mark" aria-hidden="true">w</span><span>wellnest<span class="brand-period">.</span></span></a><p>Pharmacy information website demo.</p></div>
         <div class="footer-links"><span class="footer-label">Public pages</span><a href="./">Home</a><a href="pharmacy.html">Pharmacy details</a><a href="stock.html">Medicine stock</a></div>
         <div class="footer-links"><span class="footer-label">Important</span><p>Stock and prices are sample data. Availability can change; ask the pharmacy to confirm.</p></div>
       </div>

@@ -29,23 +29,45 @@ function escapeHTML(value) {
 function animatePage() {
   if (!window.gsap || reducedMotion) return;
   const { gsap } = window;
-  if (window.ScrollToPlugin) gsap.registerPlugin(window.ScrollToPlugin);
+  const plugins = [window.ScrollToPlugin, window.ScrollTrigger].filter(Boolean);
+  if (plugins.length) gsap.registerPlugin(...plugins);
   if (document.querySelector('.hero-copy')) {
-    gsap.from('.hero-copy > *', { y: 22, opacity: 0, duration: .8, stagger: .09, ease: 'power3.out', clearProps: 'all' });
+    gsap.from('.hero-copy > *', { y: 28, opacity: 0, duration: .9, stagger: .12, ease: 'power3.out', clearProps: 'all' });
   }
-  if (document.querySelector('.hero-art')) {
-    gsap.from('.hero-art > *', { scale: .92, opacity: 0, duration: 1, stagger: .035, ease: 'power2.out', clearProps: 'all' });
-  }
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      gsap.fromTo(entry.target, { y: 24, opacity: 0 }, {
-        y: 0, opacity: 1, duration: .8, ease: 'power2.out', clearProps: 'all'
+  if (document.querySelector('.hero-summary-card')) {
+    gsap.from('.hero-summary-card > *', { y: 20, opacity: 0, duration: .75, stagger: .1, delay: .2, ease: 'power2.out', clearProps: 'all' });
+    if (window.ScrollTrigger) {
+      gsap.to('.hero-summary-card', {
+        y: -42,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: .8 }
       });
-      observer.unobserve(entry.target);
     }
-  }, { threshold: .12 });
-  document.querySelectorAll('.section-heading, .approach-copy, .visit-copy, .visit-art, .trust-strip > div, .page-intro, .profile-heading-card, .info-card, .qr-panel, .stock-summary, .stock-register').forEach((element) => observer.observe(element));
+  }
+  const revealTargets = document.querySelectorAll('.section-heading, .home-cta, .trust-strip > div, .page-intro, .profile-heading-card, .info-card, .qr-panel, .stock-summary, .stock-register');
+  if (window.ScrollTrigger) {
+    revealTargets.forEach((element) => {
+      gsap.fromTo(element, { y: 34, opacity: 0 }, {
+        y: 0,
+        opacity: 1,
+        duration: .85,
+        ease: 'power2.out',
+        clearProps: 'all',
+        scrollTrigger: { trigger: element, start: 'top 88%', once: true }
+      });
+    });
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        gsap.fromTo(entry.target, { y: 24, opacity: 0 }, {
+          y: 0, opacity: 1, duration: .8, ease: 'power2.out', clearProps: 'all'
+        });
+        observer.unobserve(entry.target);
+      }
+    }, { threshold: .12 });
+    revealTargets.forEach((element) => observer.observe(element));
+  }
 
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener('click', (event) => {
@@ -551,6 +573,7 @@ async function dashboardView(editingProduct = null, notice = '') {
 }
 
 async function setupAdminPage() {
+  delete document.documentElement.dataset.page;
   document.title = 'Staff sign in — Wellnest';
   adminShell('<p class="admin-intro">Loading staff area…</p>');
   try {

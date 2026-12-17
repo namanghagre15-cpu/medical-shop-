@@ -454,6 +454,7 @@ const server = createServer(async (request, response) => {
       '/stock.html': ['stock.html', 'text/html; charset=utf-8'],
       '/vendor/gsap.min.js': ['../node_modules/gsap/dist/gsap.min.js', 'text/javascript; charset=utf-8'],
       '/vendor/ScrollToPlugin.min.js': ['../node_modules/gsap/dist/ScrollToPlugin.min.js', 'text/javascript; charset=utf-8'],
+      '/vendor/ScrollTrigger.min.js': ['../node_modules/gsap/dist/ScrollTrigger.min.js', 'text/javascript; charset=utf-8'],
       '/products.json': ['products.json', 'application/json; charset=utf-8'],
       '/pharmacy.json': ['pharmacy.json', 'application/json; charset=utf-8'],
       '/styles.css': ['styles.css', 'text/css; charset=utf-8'],

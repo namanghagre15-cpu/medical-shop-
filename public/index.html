@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="styles.css">
     <script src="vendor/gsap.min.js"></script>
     <script src="vendor/ScrollToPlugin.min.js"></script>
+    <script src="vendor/ScrollTrigger.min.js"></script>
     <script type="module" src="app.js"></script>
   </head>
   <body>
@@ -35,36 +36,24 @@
     <main id="main">
       <section class="hero section-shell">
         <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> UP pharmacy transparency demo</p>
-          <h1 class="hero-title">Your pharmacy,<br><em>clear to see.</em></h1>
-          <p class="hero-description">A public place for pharmacy licence details, registered pharmacist information and a medicine stock list with weekly updates.</p>
+          <p class="eyebrow hero-eyebrow"><span class="eyebrow-line"></span> Pharmacy information · Uttar Pradesh</p>
+          <h1 class="hero-title">Pharmacy details,<br><em>easy to check.</em></h1>
+          <p class="hero-description">Licence, pharmacist, and weekly medicine stock—all on one public website.</p>
           <div class="hero-actions">
-            <a class="button button-dark" href="pharmacy.html">View pharmacy details <span aria-hidden="true">↗</span></a>
-            <a class="text-link" href="stock.html">Medicine stock <span aria-hidden="true">→</span></a>
-          </div>
-          <div class="hero-note">
-            <span class="note-icon" aria-hidden="true">✳</span>
-            <span>Public details. Weekly stock.<br><strong>Easy to scan at the counter.</strong></span>
+            <a class="button button-dark" href="pharmacy.html">Pharmacy details <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="stock.html">View medicine stock <span aria-hidden="true">→</span></a>
           </div>
         </div>
-        <div class="hero-art" aria-label="Illustration of everyday wellness essentials">
-          <div class="hero-art-orbit orbit-one"></div>
-          <div class="hero-art-orbit orbit-two"></div>
-          <div class="hero-sun"></div>
-          <div class="hero-plant plant-left"><i></i><i></i><i></i><b></b></div>
-          <div class="hero-vase"><span>well<br>well</span></div>
-          <div class="hero-pill pill-one"></div>
-          <div class="hero-pill pill-two"></div>
-          <div class="hero-pill pill-three"></div>
-          <div class="hero-card card-label"><span>small<br>things,<br><em>big care.</em></span><b>✳</b></div>
-          <div class="hero-product"><div class="product-cap"></div><div class="product-bottle"><span>DAILY<br><b>care</b><br>essentials</span></div></div>
-          <div class="hero-plant plant-right"><i></i><i></i><i></i><b></b></div>
-          <span class="art-caption">a softer kind of everyday</span>
-          <span class="floating-star star-a">✳</span><span class="floating-star star-b">✳</span>
+        <div class="hero-summary-card" aria-label="Information available on this website">
+          <p class="eyebrow">On this website</p>
+          <a href="pharmacy.html"><span>01</span><strong>Licence and pharmacy address</strong><b aria-hidden="true">↗</b></a>
+          <a href="pharmacy.html"><span>02</span><strong>Registered pharmacist details</strong><b aria-hidden="true">↗</b></a>
+          <a href="stock.html"><span>03</span><strong>Medicine stock and weekly review</strong><b aria-hidden="true">↗</b></a>
+          <p class="summary-note">Sample content for a client demo</p>
         </div>
         <div class="hero-bottom">
-          <span>01 — EVERYDAY, MADE EASIER</span>
-          <span>Scroll to discover <span aria-hidden="true">↓</span></span>
+          <span>PHARMACY PROFILE · MEDICINE STOCK · COUNTER QR</span>
+          <a href="#collection">Scroll to stock <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
@@ -77,63 +66,33 @@
       <section class="collection section-shell" id="collection">
         <div class="section-heading">
           <div>
-            <p class="eyebrow"><span class="eyebrow-line"></span> Public stock preview</p>
-            <h2>Medicine stock,<br><em>updated weekly.</em></h2>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Sample stock</p>
+            <h2>Medicine stock,<br><em>reviewed weekly.</em></h2>
           </div>
-          <p class="section-intro">A sample of the medicine and health-product stock list. Check the full register and its latest review date.</p>
+          <p class="section-intro">Browse sample products and quantities. See the full list and latest review date.</p>
         </div>
         <div class="catalog-controls">
           <div class="category-tabs" role="group" aria-label="Filter products by category" id="category-tabs"></div>
           <label class="search-wrap">
             <span class="sr-only">Search products</span>
             <span aria-hidden="true">⌕</span>
-            <input id="product-search" type="search" placeholder="Find an essential..." autocomplete="off">
+            <input id="product-search" type="search" placeholder="Search products..." autocomplete="off">
           </label>
         </div>
         <div class="product-grid" id="product-grid" aria-live="polite">
-          <p class="loading-message">Gathering a few good things...</p>
+          <p class="loading-message">Loading products…</p>
         </div>
-        <p class="catalog-disclaimer">Product information is for general reference only. Please read product labels and ask a qualified healthcare professional about health concerns.</p>
+        <p class="catalog-disclaimer">Sample data only. Availability changes; confirm stock with the pharmacy. This list is not medical advice.</p>
         <a class="text-link stock-register-link" href="stock.html">Open the full stock register <span aria-hidden="true">→</span></a>
       </section>
 
-      <section class="approach" id="story">
-        <div class="approach-art">
-          <div class="approach-sun"></div>
-          <div class="approach-circle"><span>care<br>looks good<br><em>on you.</em></span></div>
-          <div class="approach-flower flower-one"><i></i><i></i><i></i><i></i><b></b></div>
-          <div class="approach-flower flower-two"><i></i><i></i><i></i><i></i><b></b></div>
-          <span class="approach-side-note">A LITTLE MORE HUMAN <b>✳</b></span>
+      <section class="home-cta section-shell">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> Pharmacy profile</p>
+          <h2>Licence details and counter QR</h2>
+          <p>View the sample licence fields, pharmacist information, and QR code.</p>
         </div>
-        <div class="approach-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> Pharmacy information · फार्मेसी विवरण</p>
-          <h2>Details people<br><em>can find and trust.</em></h2>
-          <p>See the licence number and holder, the licensed premises address, and the registered pharmacist's name, registration details and photo.</p>
-          <p>This client demo uses sample profile fields. Replace them with verified pharmacy information before the site is made public.</p>
-          <a class="text-link" href="pharmacy.html">Open pharmacy details <span aria-hidden="true">→</span></a>
-        </div>
-      </section>
-
-      <section class="visit section-shell" id="visit">
-        <div class="visit-copy">
-          <p class="eyebrow"><span class="eyebrow-line"></span> QR at the counter · काउंटर पर QR</p>
-          <h2>One scan.<br><em>The public details.</em></h2>
-          <p>Share the pharmacy website and QR code at the counter. Visitors can open the licence, pharmacist profile and current stock register on their phone.</p>
-          <div class="visit-details">
-            <div><span class="detail-symbol">⌖</span><span><b>Pharmacy profile</b><br>Licence and licensed premises</span></div>
-            <div><span class="detail-symbol">↻</span><span><b>Weekly stock</b><br>Public list with review date</span></div>
-          </div>
-          <a class="button button-dark" href="pharmacy.html#share">View counter QR details <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="visit-art">
-          <div class="visit-sky"></div>
-          <div class="visit-window"><div class="window-glass"><span>wellnest</span><small>little care, every day</small></div><div class="window-frame"></div></div>
-          <div class="visit-awning"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="visit-door"><span>come on in</span></div>
-          <div class="visit-pot pot-left"><i></i><i></i><i></i></div>
-          <div class="visit-pot pot-right"><i></i><i></i><i></i></div>
-          <span class="visit-art-note">A GOOD PLACE TO BEGIN <b>↗</b></span>
-        </div>
+        <a class="button button-dark" href="pharmacy.html">View pharmacy profile <span aria-hidden="true">↗</span></a>
       </section>
     </main>
 
@@ -141,13 +100,12 @@
       <div class="footer-main">
         <div class="footer-brand">
           <a class="brand brand-light" href="./" aria-label="Wellnest home"><span class="brand-mark" aria-hidden="true">w</span><span>wellnest<span class="brand-period">.</span></span></a>
-          <p>A public pharmacy information demo.<br>Sample client details — replace before publishing.</p>
+          <p>Pharmacy information website demo.<br>Replace sample details before publishing.</p>
         </div>
         <div class="footer-links"><span class="footer-label">Public pages</span><a href="./">Home</a><a href="pharmacy.html">Pharmacy details</a><a href="stock.html">Medicine stock</a></div>
-        <div class="footer-links"><span class="footer-label">A note on information</span><p>Stock is illustrative, can change, and is not medical advice. Confirm details with the pharmacy.</p></div>
-        <div class="footer-stamp"><span>GOOD<br>THINGS<br>GROW<br><em>HERE</em></span><b>✳</b></div>
+        <div class="footer-links"><span class="footer-label">Sample data</span><p>Stock and pharmacy details are examples. Confirm all information before publishing.</p></div>
       </div>
-      <div class="footer-bottom"><span>© <span id="current-year"></span> Wellnest Demo Pharmacy</span><a href="pharmacy.html#share">Counter QR <span aria-hidden="true">↗</span></a><span>Demo · replace sample details</span></div>
+      <div class="footer-bottom"><span>© <span id="current-year"></span> Wellnest Demo Pharmacy</span><a href="pharmacy.html#share">Counter QR <span aria-hidden="true">↗</span></a><span>Sample demo</span></div>
     </footer>
     <dialog class="product-dialog" id="product-dialog" aria-labelledby="dialog-title">
       <button class="dialog-close" type="button" aria-label="Close product details">×</button>

@@ -70,6 +70,7 @@ test('public catalog and protected staff product management', async () => {
   assert.equal((await fetch(`${baseUrl}/app.js`)).status, 200);
   assert.equal((await fetch(`${baseUrl}/vendor/gsap.min.js`)).status, 200);
   assert.equal((await fetch(`${baseUrl}/vendor/ScrollToPlugin.min.js`)).status, 200);
+  assert.equal((await fetch(`${baseUrl}/vendor/ScrollTrigger.min.js`)).status, 200);
 
   const publicResponse = await fetch(`${baseUrl}/api/products`);
   assert.equal(publicResponse.status, 200);

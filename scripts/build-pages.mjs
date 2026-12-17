@@ -32,7 +32,7 @@ for (const filename of ['index.html', 'pharmacy.html', 'stock.html']) {
 for (const filename of ['app.js', 'styles.css', 'products.json', 'pharmacy.json']) {
   await copyFile(join(root, 'public', filename), join(output, filename));
 }
-for (const filename of ['gsap.min.js', 'ScrollToPlugin.min.js']) {
+for (const filename of ['gsap.min.js', 'ScrollToPlugin.min.js', 'ScrollTrigger.min.js']) {
   await copyFile(join(root, 'node_modules/gsap/dist', filename), join(output, 'vendor', filename));
 }
 const qrSvg = await QRCode.toString(siteUrl.href, {
