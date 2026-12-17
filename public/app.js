@@ -15,6 +15,7 @@ const categorySymbols = {
 let products = [];
 let selectedCategory = 'All';
 let searchQuery = '';
+let productRevealTriggers = [];
 
 function escapeHTML(value) {
   return String(value).replace(/[&<>"']/g, (character) => ({
@@ -24,6 +25,27 @@ function escapeHTML(value) {
     '"': '&quot;',
     "'": '&#39;'
   })[character]);
+}
+
+function setupCardTilt(card, intensity = 8) {
+  if (!window.gsap || reducedMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  const { gsap } = window;
+  card.addEventListener('pointermove', (event) => {
+    const bounds = card.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - .5;
+    const y = (event.clientY - bounds.top) / bounds.height - .5;
+    gsap.to(card, {
+      rotateX: -y * intensity,
+      rotateY: x * intensity,
+      transformPerspective: 1100,
+      duration: .35,
+      ease: 'power2.out',
+      overwrite: 'auto'
+    });
+  });
+  card.addEventListener('pointerleave', () => {
+    gsap.to(card, { rotateX: 0, rotateY: 0, duration: .55, ease: 'power3.out', overwrite: 'auto' });
+  });
 }
 
 function animatePage() {
@@ -36,6 +58,7 @@ function animatePage() {
   }
   if (document.querySelector('.hero-summary-card')) {
     gsap.from('.hero-summary-card > *', { y: 20, opacity: 0, duration: .75, stagger: .1, delay: .2, ease: 'power2.out', clearProps: 'all' });
+    setupCardTilt(document.querySelector('.hero-summary-card'), 12);
     if (window.ScrollTrigger) {
       gsap.to('.hero-summary-card', {
         y: -42,
@@ -47,9 +70,16 @@ function animatePage() {
   const revealTargets = document.querySelectorAll('.section-heading, .home-cta, .trust-strip > div, .page-intro, .profile-heading-card, .info-card, .qr-panel, .stock-summary, .stock-register');
   if (window.ScrollTrigger) {
     revealTargets.forEach((element) => {
-      gsap.fromTo(element, { y: 34, opacity: 0 }, {
+      const hasDepth = element.matches('.home-cta, .profile-heading-card, .info-card, .qr-panel, .stock-summary, .stock-register');
+      gsap.fromTo(element, {
+        y: 34,
+        opacity: 0,
+        ...(hasDepth ? { rotateX: 6, transformPerspective: 1200, transformOrigin: 'center bottom' } : {})
+      }, {
         y: 0,
         opacity: 1,
+        rotateX: 0,
+        rotateY: 0,
         duration: .85,
         ease: 'power2.out',
         clearProps: 'all',
@@ -82,7 +112,6 @@ function animatePage() {
       });
     });
   });
-  return () => observer.disconnect();
 }
 
 function productMarkup(product, index) {
@@ -93,7 +122,7 @@ function productMarkup(product, index) {
     : `<span class="product-shape"><span class="product-symbol">${symbol}</span></span>`;
   return `<article class="product-card" data-product-id="${escapeHTML(product.id)}">
     <div class="product-image tone-${color}" tabindex="0" aria-label="View ${escapeHTML(product.name)} details">
-      <span class="product-index">W — ${String(index + 1).padStart(2, '0')}</span>
+      <span class="product-index">${String(index + 1).padStart(2, '0')}</span>
       ${artwork}
       <button class="product-open" type="button" aria-label="More about ${escapeHTML(product.name)}">↗</button>
     </div>
@@ -128,6 +157,8 @@ function renderCategories() {
 }
 
 function renderProducts() {
+  productRevealTriggers.forEach((trigger) => trigger.kill());
+  productRevealTriggers = [];
   const shown = visibleProducts();
   productGrid.innerHTML = shown.length
     ? shown.map(productMarkup).join('')
@@ -148,13 +179,29 @@ function renderProducts() {
       }
     });
     if (window.gsap && !reducedMotion) {
-      window.gsap.fromTo(card, { y: 16, opacity: 0 }, {
-        y: 0, opacity: 1, duration: .45, delay: index * .045, ease: 'power2.out', clearProps: 'all'
+      const animation = window.gsap.fromTo(card, {
+        y: 35,
+        rotateX: 11,
+        opacity: 0,
+        transformPerspective: 1000,
+        transformOrigin: 'center bottom'
+      }, {
+        y: 0,
+        rotateX: 0,
+        opacity: 1,
+        duration: .7,
+        delay: index * .055,
+        ease: 'power3.out',
+        clearProps: 'all',
+        ...(window.ScrollTrigger ? {
+          scrollTrigger: { trigger: card, start: 'top 94%', once: true }
+        } : {})
       });
-      card.addEventListener('pointerenter', () => window.gsap.to(card, { y: -4, duration: .2, ease: 'power2.out' }));
-      card.addEventListener('pointerleave', () => window.gsap.to(card, { y: 0, duration: .25, ease: 'power2.out' }));
+      if (animation.scrollTrigger) productRevealTriggers.push(animation.scrollTrigger);
+      setupCardTilt(card, 10);
     }
   });
+  if (window.ScrollTrigger && productRevealTriggers.length) window.ScrollTrigger.refresh();
 }
 
 function showProduct(product) {

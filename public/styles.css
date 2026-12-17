@@ -443,6 +443,7 @@ button { color: inherit; }
 }
 
 /* Public pages: readable text and simpler information-first layout */
+html[data-page] { overflow-x: clip; }
 html[data-page] body { font-size: 18px; }
 html[data-page] .announcement { min-height: 42px; font-size: 13px; }
 html[data-page] .primary-nav { font-size: 16px; }
@@ -452,11 +453,14 @@ html[data-page] .hero-description { max-width: 520px; font-size: 21px; line-heig
 html[data-page] .button { min-height: 56px; padding: 0 22px; font-size: 17px; }
 html[data-page] .text-link { font-size: 17px; }
 html[data-page] .hero-summary-card { width: 100%; max-width: 570px; margin-left: auto; padding: 34px 38px; border: 1px solid var(--line); background: #e9eee2; }
+html[data-page] .hero-summary-card { position: relative; transform-style: preserve-3d; transform-origin: center; will-change: transform; box-shadow: 0 24px 58px rgba(37, 53, 45, .13); }
+html[data-page] .hero-summary-card::after { position: absolute; inset: 0; z-index: 0; pointer-events: none; content: ""; background: linear-gradient(135deg, rgba(255,255,255,.52), transparent 48%); transform: translateZ(2px); }
 html[data-page] .hero-summary-card .eyebrow { margin-bottom: 20px; }
-html[data-page] .hero-summary-card > a { min-height: 82px; display: grid; grid-template-columns: 42px 1fr 24px; align-items: center; gap: 14px; border-top: 1px solid var(--line); }
+html[data-page] .hero-summary-card > * { position: relative; z-index: 1; transform: translateZ(18px); }
+html[data-page] .hero-summary-card > a { min-height: 82px; display: grid; grid-template-columns: 42px 1fr 24px; align-items: center; gap: 14px; border-top: 1px solid var(--line); transform-style: preserve-3d; }
 html[data-page] .hero-summary-card > a > span { color: var(--muted); font-size: 15px; }
-html[data-page] .hero-summary-card > a strong { font-size: 19px; font-weight: 550; }
-html[data-page] .hero-summary-card > a b { color: var(--coral); font-size: 20px; font-weight: 400; }
+html[data-page] .hero-summary-card > a strong { font-size: 19px; font-weight: 550; transform: translateZ(25px); }
+html[data-page] .hero-summary-card > a b { color: var(--coral); font-size: 20px; font-weight: 400; transform: translateZ(38px); }
 html[data-page] .summary-note { margin: 20px 0 0; color: var(--muted); font-size: 15px; }
 html[data-page] .hero-bottom { font-size: 13px; letter-spacing: .06em; }
 html[data-page] .hero-bottom a { color: inherit; }
@@ -470,6 +474,10 @@ html[data-page] .search-wrap { min-height: 46px; }
 html[data-page] .search-wrap input { font-size: 16px; }
 html[data-page] .product-index { font-size: 13px; }
 html[data-page] .product-open { width: 36px; height: 36px; font-size: 18px; }
+html[data-page] .product-grid { perspective: 1500px; perspective-origin: center top; }
+html[data-page] .product-card { transform-style: preserve-3d; transform-origin: center bottom; will-change: transform; }
+html[data-page] .product-image { transform: translateZ(12px); }
+html[data-page] .product-info { transform: translateZ(20px); }
 html[data-page] .product-category { font-size: 13px; }
 html[data-page] .product-info h3 { font-size: 27px; }
 html[data-page] .product-info p:last-child { font-size: 16px; line-height: 1.6; }
