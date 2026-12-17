@@ -1,0 +1,44 @@
+[
+  {
+    "id": "daily-wellness",
+    "name": "Daily wellness essentials",
+    "category": "Vitamins & supplements",
+    "description": "A selection of everyday wellness products. Ask our team about ingredients and labels.",
+    "image": ""
+  },
+  {
+    "id": "home-health",
+    "name": "At-home health tools",
+    "category": "Health devices",
+    "description": "Simple tools for checking and tracking everyday health measurements.",
+    "image": ""
+  },
+  {
+    "id": "personal-care",
+    "name": "Gentle personal care",
+    "category": "Personal care",
+    "description": "Everyday personal care essentials for home and travel.",
+    "image": ""
+  },
+  {
+    "id": "first-aid",
+    "name": "First-aid basics",
+    "category": "First aid",
+    "description": "A practical range of common first-aid supplies for your home kit.",
+    "image": ""
+  },
+  {
+    "id": "family-care",
+    "name": "Family care essentials",
+    "category": "Family care",
+    "description": "Useful non-prescription care products for the whole family.",
+    "image": ""
+  },
+  {
+    "id": "daily-nutrition",
+    "name": "Everyday nutrition",
+    "category": "Vitamins & supplements",
+    "description": "Browse packaged nutrition products and check the label for ingredients.",
+    "image": ""
+  }
+]
