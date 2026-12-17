@@ -23,6 +23,7 @@ before(async () => {
       DATA_DIR: dataDirectory,
       ADMIN_USERNAME: username,
       ADMIN_PASSWORD: password,
+      PUBLIC_SITE_URL: 'https://wellnest.example/pharmacy/',
       NODE_ENV: 'test'
     },
     stdio: ['ignore', 'pipe', 'pipe']
@@ -54,10 +55,17 @@ test('public catalog and protected staff product management', async () => {
   const homePage = await fetch(baseUrl);
   assert.equal(homePage.status, 200);
   assert.match(homePage.headers.get('content-security-policy'), /frame-ancestors 'none'/);
-  assert.match(await homePage.text(), /A little care/);
+  assert.match(await homePage.text(), /data-page="home"/);
   const adminPage = await fetch(`${baseUrl}/admin`);
   assert.equal(adminPage.status, 200);
-  assert.match(await adminPage.text(), /Staff sign in/);
+  assert.equal((await adminPage.text()).includes('data-page="home"'), true);
+  assert.equal((await fetch(`${baseUrl}/pharmacy.html`)).status, 200);
+  assert.equal((await fetch(`${baseUrl}/stock.html`)).status, 200);
+  assert.equal((await fetch(`${baseUrl}/pharmacy.json`)).status, 200);
+  const qrResponse = await fetch(`${baseUrl}/qr.svg`);
+  assert.equal(qrResponse.status, 200);
+  assert.match(qrResponse.headers.get('content-type'), /image\/svg\+xml/);
+  assert.match(await qrResponse.text(), /<svg/);
   assert.equal((await fetch(`${baseUrl}/styles.css`)).status, 200);
   assert.equal((await fetch(`${baseUrl}/app.js`)).status, 200);
   assert.equal((await fetch(`${baseUrl}/vendor/gsap.min.js`)).status, 200);
@@ -68,6 +76,17 @@ test('public catalog and protected staff product management', async () => {
   const initialCatalog = await publicResponse.json();
   assert.equal(initialCatalog.products.length, 6);
   assert.ok(initialCatalog.products.every((product) => !('published' in product)));
+  assert.ok(initialCatalog.products.some((product) => product.prescriptionRequired));
+  const stockResponse = await fetch(`${baseUrl}/api/stock`);
+  assert.equal(stockResponse.status, 200);
+  const stock = await stockResponse.json();
+  assert.equal(stock.products.length, 6);
+  assert.ok(stock.lastWeeklyStockUpdate);
+  const pharmacyResponse = await fetch(`${baseUrl}/api/pharmacy`);
+  assert.equal(pharmacyResponse.status, 200);
+  const pharmacy = (await pharmacyResponse.json()).pharmacy;
+  assert.equal(pharmacy.demoMode, true);
+  assert.equal(pharmacy.publicWebsiteUrl, 'https://wellnest.example/pharmacy/');
 
   const unauthorized = await fetch(`${baseUrl}/api/admin/products`);
   assert.equal(unauthorized.status, 401);
@@ -93,7 +112,15 @@ test('public catalog and protected staff product management', async () => {
   const adminCatalog = await fetch(`${baseUrl}/api/admin/products`, { headers: { Cookie: sessionCookie } });
   assert.equal(adminCatalog.status, 200);
   const existing = (await adminCatalog.json()).products[0];
-  const updated = { ...existing, name: 'Updated catalog item', published: false };
+  const updated = {
+    ...existing,
+    name: 'Updated catalog item',
+    published: false,
+    stockQuantity: 99,
+    prescriptionRequired: true,
+    ptr: 14.5,
+    ptc: 16
+  };
   const editResponse = await fetch(`${baseUrl}/api/admin/products/${existing.id}`, {
     method: 'PUT',
     headers: { Cookie: sessionCookie, 'Content-Type': 'application/json' },
@@ -110,19 +137,19 @@ test('public catalog and protected staff product management', async () => {
   });
   assert.equal(invalidProduct.status, 400);
 
-  const unconfirmedProduct = await fetch(`${baseUrl}/api/admin/products`, {
+  const invalidQuantity = await fetch(`${baseUrl}/api/admin/products`, {
     method: 'POST',
     headers: { Cookie: sessionCookie, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      name: 'Unconfirmed item',
-      category: 'First aid',
+      name: 'Invalid stock count',
+      category: 'Medicines',
       description: 'A sample catalog entry.',
       image: '',
       published: true,
-      nonPrescription: false
+      stockQuantity: -1
     })
   });
-  assert.equal(unconfirmedProduct.status, 400);
+  assert.equal(invalidQuantity.status, 400);
 
   const unsupportedCategory = await fetch(`${baseUrl}/api/admin/products`, {
     method: 'POST',
@@ -132,8 +159,7 @@ test('public catalog and protected staff product management', async () => {
       category: 'Prescription medicines',
       description: 'Not part of this catalog.',
       image: '',
-      published: true,
-      nonPrescription: true
+      published: true
     })
   });
   assert.equal(unsupportedCategory.status, 400);
@@ -142,17 +168,43 @@ test('public catalog and protected staff product management', async () => {
     method: 'POST',
     headers: { Cookie: sessionCookie, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      name: 'New first-aid item',
-      category: 'First aid',
-      description: 'A sample catalog entry.',
+      name: 'New prescription inventory item',
+      category: 'Prescription medicine',
+      description: 'A public stock listing marked prescription-required.',
       image: '',
       published: true,
-      nonPrescription: true
+      genericName: 'Sample generic name',
+      brand: 'Sample brand',
+      manufacturer: 'Sample manufacturer',
+      strength: '10 mg',
+      packSize: '10 tablets',
+      stockQuantity: 5,
+      stockUnit: 'strips',
+      prescriptionRequired: true,
+      ptr: 12.5,
+      ptc: 15
     })
   });
   assert.equal(createResponse.status, 201);
   const created = (await createResponse.json()).product;
-  assert.ok((await (await fetch(`${baseUrl}/api/products`)).json()).products.some((product) => product.id === created.id));
+  const publicStock = await (await fetch(`${baseUrl}/api/stock`)).json();
+  const listedProduct = publicStock.products.find((product) => product.id === created.id);
+  assert.equal(listedProduct.stockQuantity, 5);
+  assert.equal(listedProduct.prescriptionRequired, true);
+  assert.equal(listedProduct.ptr, 12.5);
+
+  const reviewResponse = await fetch(`${baseUrl}/api/admin/stock-review`, {
+    method: 'POST',
+    headers: { Cookie: sessionCookie }
+  });
+  assert.equal(reviewResponse.status, 200);
+  assert.ok((await reviewResponse.json()).lastWeeklyStockUpdate);
+
+  const deleteResponse = await fetch(`${baseUrl}/api/admin/products/${created.id}`, {
+    method: 'DELETE',
+    headers: { Cookie: sessionCookie }
+  });
+  assert.equal(deleteResponse.status, 200);
 
   const logout = await fetch(`${baseUrl}/api/admin/logout`, {
     method: 'POST',

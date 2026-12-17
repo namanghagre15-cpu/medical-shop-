@@ -1,0 +1,15 @@
+{
+  "demoMode": true,
+  "pharmacyName": "Wellnest Demo Pharmacy",
+  "pharmacyType": "retail",
+  "hospitalPriceDisclosure": false,
+  "licenseNumber": "DEMO-UP-FSDA-000000",
+  "licenseHolder": "Sample licence holder — replace with verified client details",
+  "address": "Client's licensed premises address — replace before publishing",
+  "phone": "Add the client's public contact number",
+  "email": "Add the client's public contact email",
+  "pharmacistName": "Sample registered pharmacist",
+  "pharmacistRegistrationNumber": "DEMO-REG-000000",
+  "pharmacistPhoto": "",
+  "lastWeeklyStockUpdate": "2026-12-15T10:00:00+05:30"
+}

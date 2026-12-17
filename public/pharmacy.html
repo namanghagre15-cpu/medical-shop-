@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-page="pharmacy">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ef">
+    <meta name="description" content="View public pharmacy licence, premises, and registered pharmacist details.">
+    <title>Pharmacy details — Wellnest Demo Pharmacy</title>
+    <base href="/">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="vendor/gsap.min.js"></script>
+    <script src="vendor/ScrollToPlugin.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="announcement">UP PHARMACY WEBSITE DEMO <span class="announcement-dot" aria-hidden="true"></span> SAMPLE DETAILS — REPLACE BEFORE GO-LIVE</div>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Wellnest home"><span class="brand-mark" aria-hidden="true">w</span><span>wellnest<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="./">Home</a>
+        <a href="pharmacy.html" aria-current="page">Pharmacy details</a>
+        <a href="stock.html">Medicine stock</a>
+      </nav>
+      <a class="header-cta" href="stock.html">View medicine stock <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="main" class="compliance-main section-shell">
+      <div class="page-intro">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Public pharmacy information · सार्वजनिक फार्मेसी जानकारी</p>
+        <h1 class="page-title">The people and<br><em>place behind your care.</em></h1>
+        <p class="page-lede">Licence, premises and registered pharmacist details in one easy-to-find place.</p>
+      </div>
+      <div class="demo-notice" id="demo-notice" role="note" hidden>
+        <span class="demo-notice-mark">DEMO</span>
+        <span>Sample profile for a client presentation. Replace every sample field with verified pharmacy information before publishing.</span>
+      </div>
+      <section class="profile-heading-card">
+        <div class="profile-icon" aria-hidden="true">✳</div>
+        <div><p class="eyebrow">Licensed pharmacy</p><h2 id="pharmacy-name">Loading pharmacy details…</h2><p id="pharmacy-type" class="profile-subtitle"></p></div>
+        <span class="profile-status"><i></i> Public information</span>
+      </section>
+      <div class="compliance-grid">
+        <section class="info-card license-card">
+          <div class="card-topline"><span class="card-number">01</span><span class="card-icon" aria-hidden="true">✧</span></div>
+          <p class="eyebrow">Drug licence · औषधि लाइसेंस</p>
+          <dl class="detail-list">
+            <div><dt>Licence number</dt><dd id="license-number">—</dd></div>
+            <div><dt>Licence holder</dt><dd id="license-holder">—</dd></div>
+          </dl>
+        </section>
+        <section class="info-card premises-card">
+          <div class="card-topline"><span class="card-number">02</span><span class="card-icon" aria-hidden="true">⌖</span></div>
+          <p class="eyebrow">Licensed premises · लाइसेंस परिसर</p>
+          <h2 id="pharmacy-address">—</h2>
+          <div class="contact-details"><span id="pharmacy-phone"></span><span id="pharmacy-email"></span></div>
+        </section>
+        <section class="info-card pharmacist-card">
+          <div class="card-topline"><span class="card-number">03</span><span class="card-icon" aria-hidden="true">◉</span></div>
+          <p class="eyebrow">Registered pharmacist · पंजीकृत फार्मासिस्ट</p>
+          <div class="pharmacist-content">
+            <div class="pharmacist-photo" id="pharmacist-photo" aria-label="Pharmacist profile photo placeholder"><span class="avatar-symbol" aria-hidden="true">♙</span><small>PHOTO<br>TO ADD</small></div>
+            <div class="pharmacist-details"><h2 id="pharmacist-name">—</h2><p>Registration number</p><strong id="pharmacist-registration">—</strong></div>
+          </div>
+        </section>
+      </div>
+      <section class="qr-panel" id="share">
+        <div class="qr-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Share at the counter · काउंटर पर साझा करें</p>
+          <h2>One scan.<br><em>Pharmacy details and stock.</em></h2>
+          <p>Display this website URL and its QR code at the shop counter so visitors can open the public pharmacy information on their phone.</p>
+          <div class="public-url"><span>PUBLIC WEBSITE URL</span><a id="public-site-url" href="./">Loading website URL…</a></div>
+          <a class="button button-dark" id="download-qr" href="qr.svg" download="wellnest-pharmacy-qr.svg">Download counter QR <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="qr-art"><img src="qr.svg" alt="QR code linking to this public pharmacy website"><span>SCAN TO VIEW<br>PHARMACY DETAILS</span></div>
+      </section>
+      <p class="compliance-footnote">Demo content only. Confirm current UP FSDA directions and the pharmacy's exact disclosure requirements before launch.</p>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand"><a class="brand brand-light" href="./" aria-label="Wellnest home"><span class="brand-mark" aria-hidden="true">w</span><span>wellnest<span class="brand-period">.</span></span></a><p>A public information demo for a neighbourhood pharmacy.</p></div>
+        <div class="footer-links"><span class="footer-label">Public pages</span><a href="./">Home</a><a href="pharmacy.html">Pharmacy details</a><a href="stock.html">Medicine stock</a></div>
+        <div class="footer-links"><span class="footer-label">Important</span><p>Stock and prices are sample data. Availability can change; ask the pharmacy to confirm.</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="current-year"></span> <span data-pharmacy-name>Wellnest Demo Pharmacy</span></span><a href="stock.html">View weekly stock <span aria-hidden="true">↗</span></a><span>Demo · replace sample details</span></div>
+    </footer>
+  </body>
+</html>

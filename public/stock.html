@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-page="stock">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7ef">
+    <meta name="description" content="Browse the demo pharmacy medicine stock, updated weekly.">
+    <title>Medicine stock — Wellnest Demo Pharmacy</title>
+    <base href="/">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="styles.css">
+    <script src="vendor/gsap.min.js"></script>
+    <script src="vendor/ScrollToPlugin.min.js"></script>
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="announcement">UP PHARMACY WEBSITE DEMO <span class="announcement-dot" aria-hidden="true"></span> SAMPLE STOCK — NOT LIVE INVENTORY</div>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Wellnest home"><span class="brand-mark" aria-hidden="true">w</span><span>wellnest<span class="brand-period">.</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="./">Home</a>
+        <a href="pharmacy.html">Pharmacy details</a>
+        <a href="stock.html" aria-current="page">Medicine stock</a>
+      </nav>
+      <a class="header-cta" href="pharmacy.html">Pharmacy details <span aria-hidden="true">↗</span></a>
+    </header>
+    <main id="main" class="stock-main section-shell">
+      <div class="page-intro stock-intro">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Public stock register · सार्वजनिक स्टॉक सूची</p>
+        <h1 class="page-title">Medicine availability,<br><em>clearly listed.</em></h1>
+        <p class="page-lede">Browse the sample stock list and check when the weekly review was last recorded.</p>
+      </div>
+      <div class="demo-notice" id="demo-notice" role="note" hidden>
+        <span class="demo-notice-mark">DEMO</span>
+        <span>Illustrative stock only — not live inventory. Replace with the client's verified products, quantities and review date.</span>
+      </div>
+      <section class="stock-summary">
+        <div class="stock-summary-copy"><span class="stock-summary-icon">↻</span><div><p class="eyebrow">Weekly stock update · साप्ताहिक स्टॉक अपडेट</p><h2 id="weekly-update-label">Loading latest review…</h2><p id="weekly-update-status">Stock quantities may change without notice.</p></div></div>
+        <a class="text-link" href="pharmacy.html">View pharmacy and pharmacist details <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="stock-register">
+        <div class="stock-register-head">
+          <div><p class="eyebrow">Medicine register</p><h2 id="stock-pharmacy-name">Pharmacy stock</h2></div>
+          <label class="search-wrap stock-search"><span class="sr-only">Search medicine stock</span><span aria-hidden="true">⌕</span><input id="stock-search" type="search" placeholder="Search medicines..." autocomplete="off"></label>
+        </div>
+        <div class="stock-preview-toggle" id="price-preview-toggle" hidden>
+          <span>Demo price view:</span>
+          <button type="button" data-price-mode="retail" aria-pressed="true">Retail pharmacy</button>
+          <button type="button" data-price-mode="hospital" aria-pressed="false">Hospital pharmacy · PTR/PTC</button>
+        </div>
+        <div class="stock-table-wrap">
+          <table class="stock-table">
+            <thead id="stock-table-head"></thead>
+            <tbody id="stock-table-body"><tr><td colspan="7">Loading sample stock…</td></tr></tbody>
+          </table>
+        </div>
+        <p class="stock-note" id="stock-note">Availability is informational only and can change. A prescription-only medicine must only be dispensed against a valid prescription.</p>
+      </section>
+      <section class="hospital-note" id="hospital-note" hidden>
+        <span class="hospital-note-icon">₹</span><div><p class="eyebrow">Hospital / in-patient pharmacy price disclosure</p><p>PTR (Price to Retailer) and PTC (Price to Consumer) columns are shown only for the applicable hospital pharmacy mode. Confirm whether the specific FSDA direction applies to this premises before publishing.</p></div>
+      </section>
+      <div class="stock-page-actions"><a class="button button-dark" href="pharmacy.html#share">Get the counter QR code <span aria-hidden="true">↗</span></a><span>Checked against the weekly stock review date above.</span></div>
+      <p class="compliance-footnote">Demo content only. No online ordering or payment is available on this website.</p>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-brand"><a class="brand brand-light" href="./" aria-label="Wellnest home"><span class="brand-mark" aria-hidden="true">w</span><span>wellnest<span class="brand-period">.</span></span></a><p>Public stock and pharmacy details for a client demo.</p></div>
+        <div class="footer-links"><span class="footer-label">Public pages</span><a href="./">Home</a><a href="pharmacy.html">Pharmacy details</a><a href="stock.html">Medicine stock</a></div>
+        <div class="footer-links"><span class="footer-label">For visitors</span><p>Stock and pricing are sample information, not a promise of availability or medical advice.</p></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="current-year"></span> <span data-pharmacy-name>Wellnest Demo Pharmacy</span></span><a href="pharmacy.html#share">Counter QR <span aria-hidden="true">↗</span></a><span>Demo · replace sample details</span></div>
+    </footer>
+  </body>
+</html>
